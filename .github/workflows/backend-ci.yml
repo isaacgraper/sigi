@@ -150,6 +150,11 @@ jobs:
   segredos:
     name: Secret scan
     runs-on: ubuntu-latest
+    # On a pull request gitleaks-action lists the PR's commits through the API,
+    # and the workflow-wide `contents: read` answers that call with a 403.
+    permissions:
+      contents: read
+      pull-requests: read
     # Its own job rather than a step in `backend`: this scans the whole
     # repository, not the backend, and a lint failure must not stop it from
     # reporting. `threat-model.md` has asked for this in three separate
