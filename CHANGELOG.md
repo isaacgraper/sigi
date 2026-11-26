@@ -11,6 +11,11 @@ entries are moved into a new dated version section — see
 
 ## [Unreleased]
 
+### Added
+
+- A local SonarQube (`docker-compose.sonarqube.yml`, `sonar-project.properties`) that reads both
+  code bases and the backend and frontend coverage reports. Steps in `docs/process/sonarqube.md`.
+
 ### Changed
 
 - The monitoring stack reads the VPS with node-exporter instead of cAdvisor, which reports no
