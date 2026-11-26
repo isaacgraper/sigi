@@ -11,6 +11,8 @@ entries are moved into a new dated version section — see
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-26
+
 ### Fixed
 
 - Two SonarQube findings of high impact: the route dependencies are walked with a loop instead of
