@@ -20,6 +20,10 @@ services:
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.retention.time=15d
+    # Published on 127.0.0.1 only, like Grafana, so the SSH tunnel is a plain
+    # `-L 9090:localhost:9090` and does not depend on the container's address.
+    ports:
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
