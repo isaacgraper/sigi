@@ -11,6 +11,8 @@ entries are moved into a new dated version section — see
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-26
+
 ### Added
 
 - Automatic deploy to the VPS (SPEC-0019): every push to `main` resets the VPS checkout to
@@ -18,6 +20,16 @@ entries are moved into a new dated version section — see
   `/health` for 60 seconds and prunes dangling images. One deploy at a time, the host key
   pinned, every credential a secret of the `production` environment. Setup in
   `docs/process/deploy-vps.md`.
+- A Grafana stack for the VPS containers (`docker-compose.monitoring.yml`): cAdvisor, Prometheus
+  and a provisioned "SIGI infra" dashboard, reachable on `127.0.0.1:3001` through an SSH tunnel.
+  Not part of the automatic deploy.
+- `SETUP.md`, `SCHEMA.md` and `DEPENDENCIES.md` at the root: running the project, the schema and
+  its migrations, and what each dependency is for.
+
+### Fixed
+
+- The secret scan failed on every pull request with a 403: gitleaks lists the pull request's
+  commits through the API, which the workflow's read-only token refused.
 
 ## [1.0.0] - 2026-11-12
 
