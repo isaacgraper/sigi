@@ -15,6 +15,7 @@ COOKIE_SECURE=false
 POSTGRES_PASSWORD=$(openssl rand -hex 24)
 APP_DB_PASSWORD=$(openssl rand -hex 24)
 HMAC_PEPPER=$(openssl rand -hex 32)
+GRAFANA_ADMIN_PASSWORD=$(openssl rand -hex 16)
 JWT_PRIVATE_KEY="$(one_line "$tmp/private.pem")"
 JWT_PUBLIC_KEY="$(one_line "$tmp/public.pem")"
 SUPPORT_CONTACT_EMAIL=

@@ -1,0 +1,8 @@
+# One job: cAdvisor reports CPU, memory, network and uptime of every container on the host.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
