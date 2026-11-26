@@ -28,6 +28,8 @@ entries are moved into a new dated version section — see
 - The monitoring stack reads the VPS with node-exporter instead of cAdvisor, which reports no
   container names on Docker's containerd image store. The "SIGI infra" dashboard now shows host
   uptime, CPU, memory, disk and load.
+- Prometheus is published on `127.0.0.1:9090`, like Grafana, so the SSH tunnel to it no longer
+  depends on the container's address.
 
 ## [1.1.0] - 2026-11-26
 
