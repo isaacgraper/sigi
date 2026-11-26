@@ -67,10 +67,9 @@ Back up the `postgres_data` volume before the client sees real data.
 
 ## Monitoring
 
-A separate stack, outside the deploy: cAdvisor reads CPU, memory, network and uptime of
-every container, Prometheus keeps 15 days of it, and Grafana shows the "SIGI infra"
-dashboard. Grafana listens on `127.0.0.1:3001` only; Caddy stays the one service open to
-the internet.
+A separate stack, outside the deploy: node-exporter reads CPU, memory, disk and load of the
+VPS, Prometheus keeps 15 days of it, and Grafana shows the "SIGI infra" dashboard. Grafana
+listens on `127.0.0.1:3001` only; Caddy stays the one service open to the internet.
 
 ```bash
 cd ~/sigi
@@ -86,5 +85,6 @@ password from `.env.prod`):
 ssh -L 3001:localhost:3001 <user>@<host>
 ```
 
-This watches the containers, not the application: it does not replace `/health`, and it
+This watches the VPS, not the containers or the application (cAdvisor is not used: it cannot read
+Docker's containerd image store, google/cadvisor#3643): it does not replace `/health`, and it
 sends no alerts.

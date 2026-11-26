@@ -11,6 +11,12 @@ entries are moved into a new dated version section — see
 
 ## [Unreleased]
 
+### Changed
+
+- The monitoring stack reads the VPS with node-exporter instead of cAdvisor, which reports no
+  container names on Docker's containerd image store. The "SIGI infra" dashboard now shows host
+  uptime, CPU, memory, disk and load.
+
 ## [1.1.0] - 2026-11-26
 
 ### Added
