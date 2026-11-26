@@ -367,7 +367,9 @@ def test_ac_0001_29_under_concurrency_the_loser_gets_409_not_500(
             try:
                 with Sessions() as session:
                     actor = session.get(User, ator)
-                    assert actor is not None
+                    if actor is None:
+                        # Not an `assert`: the `except Exception` below would swallow it.
+                        raise LookupError(f"actor {ator} does not exist")
                     members.block(
                         session,
                         actor=actor,
