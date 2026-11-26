@@ -6,7 +6,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "30s",
   "time": {
     "from": "now-3h",
@@ -15,7 +15,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "Containers no ar",
+      "title": "Tempo no ar",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -30,18 +30,20 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count(time() - container_last_seen{name=~\"sigi-.+\"} < 60)",
+          "expr": "time() - node_boot_time_seconds",
           "legendFormat": ""
         }
       ],
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "unit": "s"
+        },
         "overrides": []
       }
     },
     {
       "id": 2,
-      "title": "Reinícios na última hora",
+      "title": "CPU em uso",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -56,18 +58,20 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(changes(container_start_time_seconds{name=~\"sigi-.+\"}[1h]))",
+          "expr": "100 - (avg(rate(node_cpu_seconds_total{mode=\"idle\"}[1m])) * 100)",
           "legendFormat": ""
         }
       ],
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "unit": "percent"
+        },
         "overrides": []
       }
     },
     {
       "id": 3,
-      "title": "Memória total",
+      "title": "Memória em uso",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -82,20 +86,20 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(container_memory_working_set_bytes{name=~\"sigi-.+\"})",
+          "expr": "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)",
           "legendFormat": ""
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes"
+          "unit": "percent"
         },
         "overrides": []
       }
     },
     {
       "id": 4,
-      "title": "CPU total",
+      "title": "Disco em uso (/)",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -110,20 +114,20 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{name=~\"sigi-.+\"}[1m]))",
+          "expr": "100 * (1 - node_filesystem_avail_bytes{mountpoint=\"/\",fstype!=\"rootfs\"} / node_filesystem_size_bytes{mountpoint=\"/\",fstype!=\"rootfs\"})",
           "legendFormat": ""
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit"
+          "unit": "percent"
         },
         "overrides": []
       }
     },
     {
       "id": 5,
-      "title": "CPU por container",
+      "title": "CPU",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -138,20 +142,20 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "rate(container_cpu_usage_seconds_total{name=~\"sigi-.+\"}[1m])",
-          "legendFormat": "{{name}}"
+          "expr": "100 - (avg(rate(node_cpu_seconds_total{mode=\"idle\"}[1m])) * 100)",
+          "legendFormat": "CPU"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit"
+          "unit": "percent"
         },
         "overrides": []
       }
     },
     {
       "id": 6,
-      "title": "Memória por container",
+      "title": "Memória usada",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -166,8 +170,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "container_memory_working_set_bytes{name=~\"sigi-.+\"}",
-          "legendFormat": "{{name}}"
+          "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes",
+          "legendFormat": "usada"
+        },
+        {
+          "refId": "B",
+          "expr": "node_memory_MemTotal_bytes",
+          "legendFormat": "total"
         }
       ],
       "fieldConfig": {
@@ -179,7 +188,7 @@
     },
     {
       "id": 7,
-      "title": "Rede recebida por container",
+      "title": "Carga média",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -194,20 +203,28 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "rate(container_network_receive_bytes_total{name=~\"sigi-.+\"}[1m])",
-          "legendFormat": "{{name}}"
+          "expr": "node_load1",
+          "legendFormat": "1 min"
+        },
+        {
+          "refId": "B",
+          "expr": "node_load5",
+          "legendFormat": "5 min"
+        },
+        {
+          "refId": "C",
+          "expr": "node_load15",
+          "legendFormat": "15 min"
         }
       ],
       "fieldConfig": {
-        "defaults": {
-          "unit": "Bps"
-        },
+        "defaults": {},
         "overrides": []
       }
     },
     {
       "id": 8,
-      "title": "Rede enviada por container",
+      "title": "Disco usado (/)",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -222,13 +239,18 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "rate(container_network_transmit_bytes_total{name=~\"sigi-.+\"}[1m])",
-          "legendFormat": "{{name}}"
+          "expr": "node_filesystem_size_bytes{mountpoint=\"/\",fstype!=\"rootfs\"} - node_filesystem_avail_bytes{mountpoint=\"/\",fstype!=\"rootfs\"}",
+          "legendFormat": "usado"
+        },
+        {
+          "refId": "B",
+          "expr": "node_filesystem_size_bytes{mountpoint=\"/\",fstype!=\"rootfs\"}",
+          "legendFormat": "total"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "Bps"
+          "unit": "bytes"
         },
         "overrides": []
       }

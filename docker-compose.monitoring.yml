@@ -2,14 +2,17 @@
 # Grafana listens on 127.0.0.1 only, since Caddy is the one service open to the
 # internet. Reach it through an SSH tunnel (docs/process/deploy-vps.md).
 services:
-  cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+  # Host CPU, memory, disk and load. cAdvisor is not used: with Docker's containerd
+  # image store (the default since Docker 29) it cannot read the container layers
+  # and reports no container names (google/cadvisor#3643).
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
     restart: unless-stopped
+    command:
+      - --path.rootfs=/host
+    pid: host
     volumes:
-      - /:/rootfs:ro
-      - /var/run:/var/run:ro
-      - /sys:/sys:ro
-      - /var/lib/docker/:/var/lib/docker:ro
+      - /:/host:ro,rslave
 
   prometheus:
     image: prom/prometheus:v2.55.1
@@ -21,7 +24,7 @@ services:
       - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     depends_on:
-      - cadvisor
+      - node-exporter
 
   grafana:
     image: grafana/grafana:11.3.0
