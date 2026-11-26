@@ -11,6 +11,11 @@ entries are moved into a new dated version section — see
 
 ## [Unreleased]
 
+### Fixed
+
+- Two SonarQube findings of high impact: the route dependencies are walked with a loop instead of
+  recursion, and a concurrency test no longer asserts inside a catch-all that would swallow it.
+
 ### Added
 
 - A local SonarQube (`docker-compose.sonarqube.yml`, `sonar-project.properties`) that reads both
