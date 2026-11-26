@@ -1,0 +1,23 @@
+# SonarQube Community for analysing the code locally:
+#   docker compose -f docker-compose.sonarqube.yml up -d
+# Open http://localhost:9000 (admin / admin; it asks for a new password on the first login).
+# The embedded database is the evaluation one, which is enough to inspect this repository.
+# Bound to 127.0.0.1: nothing else needs to reach it, and it is not meant for the VPS.
+services:
+  sonarqube:
+    image: sonarqube:community
+    restart: unless-stopped
+    environment:
+      # Skips the host's vm.max_map_count check, so no sysctl is needed on a development machine.
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+
+volumes:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
