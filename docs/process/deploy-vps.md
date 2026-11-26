@@ -64,3 +64,27 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend alem
 is not reverted. The next merge into `main` takes the directory back to `main`.
 
 Back up the `postgres_data` volume before the client sees real data.
+
+## Monitoring
+
+A separate stack, outside the deploy: cAdvisor reads CPU, memory, network and uptime of
+every container, Prometheus keeps 15 days of it, and Grafana shows the "SIGI infra"
+dashboard. Grafana listens on `127.0.0.1:3001` only; Caddy stays the one service open to
+the internet.
+
+```bash
+cd ~/sigi
+# An .env.prod written before monitoring existed has no password for it:
+grep -q GRAFANA_ADMIN_PASSWORD .env.prod || echo "GRAFANA_ADMIN_PASSWORD=$(openssl rand -hex 16)" >> .env.prod
+docker compose -f docker-compose.monitoring.yml --env-file .env.prod up -d
+```
+
+From your machine, tunnel to it and open <http://localhost:3001> (user `admin`, the
+password from `.env.prod`):
+
+```bash
+ssh -L 3001:localhost:3001 <user>@<host>
+```
+
+This watches the containers, not the application: it does not replace `/health`, and it
+sends no alerts.
