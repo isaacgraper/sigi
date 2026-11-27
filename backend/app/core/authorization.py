@@ -150,13 +150,19 @@ def _correlation_id(request: Request) -> uuid.UUID:
 
 
 def route_decisions(route: APIRoute) -> list[Decision]:
-    """Every `Decision` reachable from the route, nested ones included."""
+    """Every `Decision` reachable from the route, nested ones included.
 
-    def descend(dependant: Dependant) -> list[Decision]:
-        found: list[Decision] = [dependant.call] if isinstance(dependant.call, Decision) else []
-        return found + [d for sub in dependant.dependencies for d in descend(sub)]
-
-    return descend(route.dependant)
+    A stack rather than recursion: the dependency tree is finite, but a loop makes
+    that plain to read and to a static analyser, and it keeps the same order.
+    """
+    found: list[Decision] = []
+    pending: list[Dependant] = [route.dependant]
+    while pending:
+        dependant = pending.pop()
+        if isinstance(dependant.call, Decision):
+            found.append(dependant.call)
+        pending.extend(reversed(dependant.dependencies))
+    return found
 
 
 class RouteWithoutDecision(RuntimeError):
