@@ -1,7 +1,7 @@
 # Roteiro de testes do SIGI
 
 Passo a passo para quem vai testar o SIGI pela primeira vez, como gestor. É o
-mesmo percurso do vídeo de demonstração.
+mesmo percurso do vídeo de demonstração, [`test-walkthrough.mp4`](test-walkthrough.mp4).
 
 ## Antes de começar
 
