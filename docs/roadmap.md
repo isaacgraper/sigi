@@ -19,6 +19,19 @@ contradicting §7.1 — treated as an editing leftover (OQ-16).
 Milestones are reframed here as spec sequences, so progress is measurable as
 "specs Implemented" rather than "weeks elapsed".
 
+## Where each milestone stands
+
+*(2026-12-03, release 1.1.1.)* Measured as specs, per the note above.
+
+| Milestone | Stands | What is left |
+| --- | --- | --- |
+| M1 | Done | OQ-17: the prototype token is still unrevoked |
+| M2 | Done: SPEC-0001 to -0006 `Implemented`; SPEC-0007 `Approved` and built | SPEC-0007 waits for the product owner's end-to-end test. `RN07`'s unidade axis waits for `UNIDADE` |
+| M3 | Done: SPEC-0010, -0011, -0013, -0014, -0015 `Implemented`; SPEC-0012 `Approved` and built | The Painel shows "Sem dados" until its sources exist |
+| M4 | SPEC-0005 and -0016 `Implemented`; SPEC-0008, -0009, -0017 and -0018 `Approved` and built | The end-to-end test of those four; e-mail goes to a folder until an SMTP host is set (OQ-13); AC-0001-30 waits for that transport |
+| M5 | Automatic deploy to the VPS (SPEC-0019, `Approved`, built) and a monitoring stack | UAT with PROCON/CAC, load tests (RNF01, RNF05), backup and rehearsed restore (RNF11), the trusted-proxy list (OQ-32) |
+| New scope (ADR-0009) | No spec yet | The coverage view (`POSICAO_ESTOQUE_SNAPSHOT`), `UNIDADE`/`CENTRO_CUSTO`, `SOLICITACAO` and `PROCESSO_LICITATORIO` |
+
 ## M1 — Setup and PoC (weeks 1–2)
 
 Repository, Docker Compose, CI, `/health`, `/auth` skeleton, Alembic baseline,
