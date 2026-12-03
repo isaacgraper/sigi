@@ -10,9 +10,13 @@ is deliberately changed.
 | --- | --- | --- |
 | `product/vision.md` | Problem, users, personas, scope boundaries, KPIs | Rarely. Requires stakeholder agreement. |
 | `product/glossary.md` | Domain vocabulary. Read this first. | A new domain concept appears. |
+| `product/user-map.md` | Every screen, its sidebar slot and what each perfil may do there | A screen is added, moved or changed. |
+| `product/user-flows/` | Every path through a screen, its fields, validation and screenshots | A screen's behaviour changes. |
+| `product/design-reference.md` | The Lovable prototype, as a visual reference | Rarely. |
+| `design/` | Design references the product owner collected, and the record of design changes | A reference is added or a design change lands. |
 | `requirements/functional.md` | RF01–RF21, verbatim from RFC v1.6 | The RFC is revised. Notes column: whenever evidence contradicts a requirement. |
 | `requirements/non-functional.md` | RNF01–RNF10 with measurable targets | The RFC is revised. |
-| `requirements/business-rules.md` | RN01–RN16, expanded into enforceable form — the RFC stated ten, the operation needs sixteen | A rule is clarified or added. |
+| `requirements/business-rules.md` | RN01–RN17, expanded into enforceable form — the RFC stated ten, the operation needs seventeen | A rule is clarified or added. |
 | `requirements/traceability.md` | RF/RN → SPEC → test mapping | Every spec merge. |
 | `specs/SPEC-XXXX-*.md` | Implementable behaviour with acceptance criteria | Before any code changes behaviour. |
 | `architecture/overview.md` | C4 context/container/component | Structure changes. |
@@ -26,9 +30,16 @@ is deliberately changed.
 | `process/definition-of-done.md` | Merge checklist | The team raises the bar. |
 | `process/sop-qualidade.md` | Which rule is enforced by which machine, and which are enforced by nobody | A hook, a CI job or an unenforced rule changes. |
 | `process/branching-and-releases.md` | Branch model, versioning, the release PR | The release process changes. |
-| `process/spec-0001-remaining-work.md` | The branches SPEC-0001 still needs, in order, with the traps | A branch lands, or the order changes. |
+| `process/coding-standards.md` | Where a value lives and the order inside a file | The team changes a convention. |
+| `process/poc.md` | Putting SIGI in front of the stakeholders, with the demo data | The demo changes. |
+| `process/deploy-vps.md` | The automatic deploy to the VPS (SPEC-0019) and its setup | The deploy changes. |
+| `process/sonarqube.md` | Running the local SonarQube over both code bases | The analysis changes. |
+| `process/test-walkthrough.md` | A step-by-step test of the system for a new user, with its video | A screen in the walkthrough changes. |
+| `process/spec-0001-remaining-work.md` | Historical: the branch plan SPEC-0001 followed, now `Implemented` | Never. |
 | `open-questions.md` | What the evidence does not answer: policies, lead times, intentions. A contradiction the **data** answers is a defect in the spec, not an entry here (ADR-0009). | Continuously. |
-| `roadmap.md` | M1–M5 milestones and spec sequencing | Planning sessions. |
+| `roadmap.md` | M1–M5 milestones, spec sequencing and where each stands | Planning sessions, or a milestone moves. |
+| `analise-lacunas-rfc-v1.6.md` | Historical: the gaps between RFC v1.6 and the stakeholder meeting | Never. |
+| `RFC_SIGI_v1_6.pdf` | RFC v1.6 as submitted, page 23 redacted (OQ-17) | Never. |
 
 ## Reading order for a new contributor
 

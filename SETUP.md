@@ -129,6 +129,8 @@ Caminho de uma requisição: browser → (Caddy em produção) → Next.js → `
 - **Segredos:** `.env.prod` fica só na VPS, fora do git. Gerado por `scripts/gen-prod-env.sh <ip>`.
 - **Rollback:** `git checkout v1.0.0` na VPS e `docker compose ... up -d --build`. Migration não é revertida.
 - **Para deploy manual em vez de automático:** em `deploy.yml`, trocar `on: push: branches: [main]` por `on: workflow_dispatch`.
+- **Monitoramento** (`docker-compose.monitoring.yml`, fora do deploy automático): Prometheus em `127.0.0.1:9090`, Grafana em `127.0.0.1:3001` e node-exporter, com o painel "SIGI infra" (uptime, CPU, memória, disco e carga da VPS). Acesso por túnel SSH.
+- **SonarQube local** (`docker-compose.sonarqube.yml`, `sonar-project.properties`): analisa backend e frontend com os relatórios de cobertura. Passos em `docs/process/sonarqube.md`.
 
 ## 7. Comandos úteis
 
