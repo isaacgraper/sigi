@@ -108,6 +108,10 @@ npm run dev        # http://localhost:3000, com a API em http://localhost:8000
   no Swagger UI, publicado a cada push no `dev`
 - [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md) — configuração de
   implantação: primeiro gestor, contato de suporte, proxy
+- [`SETUP.md`](SETUP.md) — rodar o projeto, variáveis, testes e deploy
+- [`docs/process/test-walkthrough.md`](docs/process/test-walkthrough.md) — roteiro
+  de testes para um novo usuário, com vídeo
+- [`CHANGELOG.md`](CHANGELOG.md) — o que mudou em cada versão; a atual é a 1.1.1
 
 ## Contribuição
 
