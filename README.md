@@ -1,127 +1,55 @@
-# SIGI — Sistema Integrado de Governança de Insumos
+<p align="center">
+  <img src="docs/assets/banner.png" alt="SIGI" width="720">
+</p>
 
-Plataforma web para rastrear o ciclo administrativo de insumos em entidades
-governamentais estaduais, da ATA à conclusão do fornecimento.
+<p align="center">Supply governance for public organizations.</p>
 
-![Status](https://img.shields.io/badge/status-em%20progresso-yellow)
-![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20Next.js-informational)
+<p align="center"><strong>English</strong> · <a href="README.pt-BR.md">Português</a></p>
 
-## Sobre
+SIGI traces every supply item from price agreement to delivery. Track budget
+commitments and invoices against each agreement, see the balance before you buy,
+and keep an audit trail nobody can rewrite. One installation serves one
+organization, on its own infrastructure.
 
-O SIGI substitui planilhas e e-mails dispersos por uma plataforma auditável:
-acompanha cada insumo da ATA de Registro de Preços, pelo fluxo de Notas de
-Empenho, até as Notas Fiscais e o encerramento do fornecimento. O histórico é
-imutável e exportável para prestação de contas.
+## Key Capabilities
 
-| Camada | Tecnologia |
-| --- | --- |
-| Backend | Python 3.12, FastAPI, SQLAlchemy, Alembic |
-| Banco | PostgreSQL 16 |
-| Frontend | Next.js, React, TypeScript, Tailwind |
-| Execução | Docker Compose |
+- **Traceability:** agreement, commitment, invoice and delivery, linked end to end.
+- **Calculated balance:** derived from the commitments, never typed in.
+- **Controlled workflow:** fixed stages, reverted only by a manager with a reason.
+- **Audit trail:** every change recorded, and history can't be edited or deleted.
+- **Reports:** every list as CSV or PDF, on any reference date.
 
-```
-backend/    API FastAPI, migrações e testes (pytest)
-frontend/   Aplicação Next.js e testes (Vitest, Playwright)
-docs/       Specs, ADRs, requisitos e processo
-infra/      Scripts do banco (papéis e permissões)
-```
+## Quick Start
 
-## Rodando com Docker
-
-Pré-requisito: [Docker](https://docs.docker.com) com Docker Compose.
+Requires Docker.
 
 ```bash
-git clone https://github.com/isaacgraper/sigi.git
-cd sigi
 cp .env.example .env
 docker compose up --build
 docker compose exec backend alembic upgrade head
 docker compose exec backend python -m app.cli seed-dev-admin
 ```
 
-Abra <http://localhost:3000> e entre com `admin@sc.gov.br` / `admin`. Esse
-gestor só existe em desenvolvimento (`APP_ENV=development`); em produção o
-primeiro gestor é criado com `python -m app.cli bootstrap-gestor`.
+Open <http://localhost:3000> and sign in as `admin@sc.gov.br` / `admin` (development only).
+See [Deployment](docs/process/deploy-vps.md) for running it on a server.
 
-Para ter dados fictícios nas telas (grupos, insumos, fornecedores, ATAs em vários
-estados, itens, aditivos e reajustes), carregue a amostra de demonstração. Ela
-também cria `servidor@sc.gov.br` / `servidor` e `auditor@sc.gov.br` / `auditor`,
-roda uma vez só e também só em desenvolvimento:
+## Documentation
 
-```bash
-docker compose exec backend python -m app.cli seed-demo
-```
+- [Documentation index](docs/README.md) - every document in the repository.
+- [Architecture](docs/architecture/overview.md) - components, stack and how they fit.
+- [Data model](docs/architecture/data-model.md) - agreements, commitments, invoices and balances.
+- [API reference](https://isaacgraper.github.io/sigi/) - endpoints and schemas.
+- [Glossary](docs/product/glossary.md) - the terms SIGI uses.
+- [Changelog](CHANGELOG.md)
 
-Depois de atualizar o código, rode `alembic upgrade head` de novo: o container
-não aplica migrations sozinho, e uma tabela que falta aparece nas telas como
-"Não foi possível concluir".
+## Support
 
-## Desenvolvimento
+Open an issue at [github.com/isaacgraper/sigi/issues](https://github.com/isaacgraper/sigi/issues).
 
-Pré-requisitos: Python 3.12, [Poetry](https://python-poetry.org) 2.x,
-Node.js 22 e um PostgreSQL 16 (o do Docker Compose serve).
+## Contributing
 
-### Backend
+See [Contributing](CONTRIBUTING.md). Pull requests go to `dev`.
 
-```bash
-cd backend
-poetry sync --all-groups
-poetry run pre-commit install --install-hooks \
-    --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
-```
+## License
 
-| Tarefa | Comando |
-| --- | --- |
-| Testes | `poetry run pytest` |
-| Testes de um critério | `poetry run pytest -k AC_0001_07` |
-| Cobertura (mínimo 70%) | `poetry run pytest --cov=app --cov-fail-under=70` |
-| Lint e formatação | `poetry run ruff check .` · `poetry run ruff format .` |
-| Todas as verificações | `poetry run pre-commit run --all-files` |
-
-Os testes usam um PostgreSQL real: exporte `TEST_DATABASE_URL_ADMIN` apontando
-para um servidor, ou deixe sem definir para o `testcontainers` subir um com
-Docker.
-
-### Frontend
-
-```bash
-cd frontend
-npm ci
-npm run dev        # http://localhost:3000, com a API em http://localhost:8000
-```
-
-| Tarefa | Comando |
-| --- | --- |
-| Lint | `npm run lint` |
-| Testes unitários | `npm run test` |
-| Testes ponta a ponta | `npm run test:e2e` (com a API e o frontend rodando) |
-| Build | `npm run build` |
-
-## Documentação
-
-- [`docs/specs/`](docs/specs) — especificações com critérios de aceite; nada é
-  implementado sem uma spec aprovada
-- [`docs/architecture/adr/`](docs/architecture/adr) — decisões de arquitetura
-- [`DESIGN.md`](DESIGN.md) — identidade visual e padrões de tela
-- [Documentação da API](https://isaacgraper.github.io/sigi/) — o OpenAPI do backend
-  no Swagger UI, publicado a cada push no `dev`
-- [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md) — configuração de
-  implantação: primeiro gestor, contato de suporte, proxy
-
-## Contribuição
-
-Nenhuma mudança entra em produção sem Pull Request revisado. `main` recebe
-apenas releases; todo o trabalho é integrado em `dev`.
-
-1. Parta de `dev` atualizada (`git checkout dev && git pull origin dev`)
-2. Crie sua branch (`git checkout -b add/minha-feature-spec-0001`)
-3. Faça commits atômicos (`git commit -m "feat: minha feature [SPEC-0001]"`)
-4. Envie a branch (`git push -u origin HEAD`)
-5. Abra um Pull Request **para `dev`**, nunca para `main`
-
-Leia o [guia de contribuição](CONTRIBUTING.md) antes do primeiro PR. O modelo de
-branches e o processo de release estão em
-[`docs/process/branching-and-releases.md`](docs/process/branching-and-releases.md).
-
-**Isaac Kleimmann Graper** · 2026
+No license yet.
