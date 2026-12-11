@@ -29,7 +29,7 @@ is deliberately changed.
 | `process/spec-0001-remaining-work.md` | The branches SPEC-0001 still needs, in order, with the traps | A branch lands, or the order changes. |
 | `open-questions.md` | What the evidence does not answer: policies, lead times, intentions. A contradiction the **data** answers is a defect in the spec, not an entry here (ADR-0009). | Continuously. |
 | `roadmap.md` | M1–M5 milestones and spec sequencing | Planning sessions. |
-| `assets/` | Images the READMEs show: the banner in English and Portuguese, and the walkthrough preview | The README's look or the walkthrough video changes. |
+| `assets/` | Images the READMEs show: the banner in English and Portuguese | The README's look changes. |
 | `presentations/` | Slides shown outside the team: the Demo Day deck of 15/12/2026, as PDF and PowerPoint | A new presentation is given. |
 
 ## Reading order for a new contributor

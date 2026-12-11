@@ -11,12 +11,6 @@ budget commitments and invoices against each agreement, see the balance before
 you buy, and keep an audit trail nobody can rewrite. Built for a single
 organization and self-hosted on its own infrastructure.
 
-<p align="center">
-  <a href="docs/process/test-walkthrough.mp4">
-    <img src="docs/assets/walkthrough.gif" alt="SIGI walkthrough: sign-in, dashboard, agreements and their balance, budget commitments, registering an invoice, history and reports" width="880">
-  </a>
-</p>
-
 ## Key Capabilities
 
 - **End-to-End Traceability:** Follow every supply item from price agreement to budget commitment, invoice and delivery

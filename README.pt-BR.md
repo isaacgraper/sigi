@@ -11,12 +11,6 @@ empenho e as notas fiscais de cada ATA, veja o saldo antes de comprar e mantenha
 um histórico de auditoria que ninguém consegue reescrever. Feita para uma única
 organização e instalada na infraestrutura dela.
 
-<p align="center">
-  <a href="docs/process/test-walkthrough.mp4">
-    <img src="docs/assets/walkthrough.gif" alt="Demonstração do SIGI: login, painel, ATAs e seu saldo, notas de empenho, registro de nota fiscal, histórico e relatórios" width="880">
-  </a>
-</p>
-
 ## Principais Recursos
 
 - **Rastreio de Ponta a Ponta:** Acompanhe cada insumo da ATA à nota de empenho, à nota fiscal e à entrega
