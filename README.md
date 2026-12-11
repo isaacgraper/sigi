@@ -1,31 +1,29 @@
 <p align="center">
-  <strong>English</strong> · <a href="README.pt-BR.md">Português</a>
+  <img src="docs/assets/banner.png" alt="SIGI" width="720">
 </p>
 
-![SIGI: every supply item traced from agreement to delivery](docs/assets/banner.png)
+<p align="center">Supply governance for public organizations.</p>
 
-# SIGI – Supply Governance for Public Organizations
+<p align="center"><strong>English</strong> · <a href="README.pt-BR.md">Português</a></p>
 
-Platform to trace every supply item from price agreement to delivery. Track
-budget commitments and invoices against each agreement, see the balance before
-you buy, and keep an audit trail nobody can rewrite. Built for a single
-organization and self-hosted on its own infrastructure.
+SIGI traces every supply item from price agreement to delivery. Track budget
+commitments and invoices against each agreement, see the balance before you buy,
+and keep an audit trail nobody can rewrite. One installation serves one
+organization, on its own infrastructure.
 
 ## Key Capabilities
 
-- **End-to-End Traceability:** Follow every supply item from price agreement to budget commitment, invoice and delivery
-- **A Balance You Can Trust:** The balance is always calculated from the commitments, never typed in, so it can't drift
-- **Controlled Workflow:** Five commitment stages in a fixed order, reverted only by a manager and only with a justification
-- **Immutable Audit Trail:** Every change is recorded in the same transaction, and the database refuses to edit or delete history
-- **Built for One Organization:** One installation per organization, with members signing in through its own identity provider
-- **Reports and Exports:** Four reports, and every list, as CSV or PDF, as they stood on any reference date
+- **Traceability:** agreement, commitment, invoice and delivery, linked end to end.
+- **Calculated balance:** derived from the commitments, never typed in.
+- **Controlled workflow:** fixed stages, reverted only by a manager with a reason.
+- **Audit trail:** every change recorded, and history can't be edited or deleted.
+- **Reports:** every list as CSV or PDF, on any reference date.
 
 ## Quick Start
 
-Run SIGI locally with Docker:
+Requires Docker.
 
 ```bash
-git clone https://github.com/isaacgraper/sigi.git && cd sigi
 cp .env.example .env
 docker compose up --build
 docker compose exec backend alembic upgrade head
@@ -33,25 +31,25 @@ docker compose exec backend python -m app.cli seed-dev-admin
 ```
 
 Open <http://localhost:3000> and sign in as `admin@sc.gov.br` / `admin` (development only).
-For sample data, run `docker compose exec backend python -m app.cli seed-demo`.
+See [Deployment](docs/process/deploy-vps.md) for running it on a server.
 
-## Resources
+## Documentation
 
-- 📚 [Documentation](docs/README.md)
-- 🔌 [API Reference](https://isaacgraper.github.io/sigi/)
-- 🚀 [Deployment Guide](docs/process/deploy-vps.md)
-- 📖 [Glossary](docs/product/glossary.md)
-- 🎨 [Design System](DESIGN.md)
-- 📝 [Changelog](CHANGELOG.md)
+- [Documentation index](docs/README.md) - every document in the repository.
+- [Architecture](docs/architecture/overview.md) - components, stack and how they fit.
+- [Data model](docs/architecture/data-model.md) - agreements, commitments, invoices and balances.
+- [API reference](https://isaacgraper.github.io/sigi/) - endpoints and schemas.
+- [Glossary](docs/product/glossary.md) - the terms SIGI uses.
+- [Changelog](CHANGELOG.md)
 
 ## Support
 
-Found a problem or have a question? Open an issue: [github.com/isaacgraper/sigi/issues](https://github.com/isaacgraper/sigi/issues)
-
-## License
-
-SIGI does not have a license yet.
+Open an issue at [github.com/isaacgraper/sigi/issues](https://github.com/isaacgraper/sigi/issues).
 
 ## Contributing
 
-Want to help? Read the [Contributing Guide](CONTRIBUTING.md) for the setup, the branch model and the commit convention. Pull requests go to `dev`.
+See [Contributing](CONTRIBUTING.md). Pull requests go to `dev`.
+
+## License
+
+No license yet.
