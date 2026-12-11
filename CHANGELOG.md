@@ -11,6 +11,12 @@ entries are moved into a new dated version section — see
 
 ## [Unreleased]
 
+### Changed
+
+- The README is rewritten in English as the project's front page, with a banner, the walkthrough
+  video as an animated preview, features, how it works and getting started. A Portuguese version
+  is in `README.pt-BR.md`, and the images are in `docs/assets/`.
+
 ## [1.1.1] - 2026-11-26
 
 ### Fixed
