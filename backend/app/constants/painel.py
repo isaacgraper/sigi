@@ -37,3 +37,10 @@ SECTIONS: Final = MappingProxyType(
         ),
     }
 )
+
+# What a "Materiais" column reads while its source does not exist (AC-0012-13).
+NO_SOURCE: Final = "—"
+
+# The item's status from its quantity saldo (AC-0012-13, AC-0006-11).
+STATUS_ESGOTADO: Final = "Esgotado"
+STATUS_DISPONIVEL: Final = "Disponível"

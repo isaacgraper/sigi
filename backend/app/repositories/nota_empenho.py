@@ -189,3 +189,20 @@ def created_until(
         .where(NotaEmpenho.criado_em <= until, NotaEmpenho.ata_id.in_(list(ata_ids)))
         .order_by(NotaEmpenho.criado_em, NotaEmpenho.id)
     ).all()
+
+
+def count_by_item_in(
+    session: Session, item_ids: Collection[uuid.UUID], statuses: Collection[str]
+) -> dict[uuid.UUID, int]:
+    """How many NEs in these statuses have a line on each item."""
+    if not item_ids:
+        return {}
+    rows = session.execute(
+        select(ItemNotaEmpenho.item_ata_id, func.count(func.distinct(NotaEmpenho.id)))
+        .join(NotaEmpenho, NotaEmpenho.id == ItemNotaEmpenho.nota_empenho_id)
+        .where(
+            ItemNotaEmpenho.item_ata_id.in_(list(item_ids)), NotaEmpenho.status.in_(list(statuses))
+        )
+        .group_by(ItemNotaEmpenho.item_ata_id)
+    ).all()
+    return {item: int(n) for item, n in rows}
