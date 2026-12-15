@@ -17,6 +17,14 @@ entries are moved into a new dated version section — see
   start and links to the documentation. A Portuguese version is in `README.pt-BR.md`, and the
   banners are in `docs/assets/`.
 
+### Security
+
+- Frontend: `next` 16.5.2 and `vite` 7.3.8, overrides for `cross-spawn`, `ws`, `zod` and `minimatch`; no high or critical `npm audit` finding remains. Install scripts are off and CI fails on a high or critical advisory.
+
+### Fixed
+
+- Backend tests: the fixture ATA's data do orçamento is relative to today, so its reajuste no longer enters the alert window as the calendar moves.
+
 ## [1.1.1] - 2026-11-26
 
 ### Fixed

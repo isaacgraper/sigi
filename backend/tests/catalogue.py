@@ -6,6 +6,7 @@ here carries a random part, and a test looks only at what it created.
 
 from __future__ import annotations
 
+import datetime
 import random
 import uuid
 from collections.abc import Callable
@@ -14,6 +15,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.core import clock
 from app.models.user import User
 
 ATAS = "/api/v1/atas"
@@ -101,7 +103,8 @@ def make_ata(application: TestClient, gestor: dict[str, str], **override: object
         "vigencia_inicio": "2026-01-01",
         "vigencia_fim": "2030-12-31",
         "total_value": "10000.00",
-        "budget_date": "2026-03-10",
+        # Relative to today so the reajuste, a year on, never enters the alert window.
+        "budget_date": (clock.local_date(clock.now()) - datetime.timedelta(days=30)).isoformat(),
     }
     data.update(override)
     response = application.post(ATAS, json=data, headers=gestor)
