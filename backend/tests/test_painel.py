@@ -99,7 +99,7 @@ def test_ac_0012_13_materiais_reads_the_item_saldo_and_open_nes(
     to_stage(application, gestor, ne_id, "pre_empenho")
 
     blocks = _materiais(application, gestor)
-    row = _row_of(blocks, _description(application, gestor, items[0]["insumo_id"]))
+    row = _row_of(blocks, _description(application, gestor, items[0]["insumo"]["id"]))
 
     assert len(row) == 12
     assert row[1] == "1"
@@ -122,7 +122,7 @@ def test_ac_0012_13_an_issued_ne_is_not_open_and_a_spent_item_is_esgotado(
     to_stage(application, gestor, ne_id, "ne_emitida")
 
     row = _row_of(
-        _materiais(application, gestor), _description(application, gestor, items[0]["insumo_id"])
+        _materiais(application, gestor), _description(application, gestor, items[0]["insumo"]["id"])
     )
 
     assert row[1] == "0"
@@ -136,7 +136,7 @@ def test_ac_0012_14_a_servidor_sees_only_its_grupos(
     """AC-0012-14 — RN07: a servidor without grupos sees no item and no SKU."""
     gestor = _login(application, create_user, "gestor")
     _, items = setup_ata(application, gestor, [("10", "10")])
-    description = _description(application, gestor, items[0]["insumo_id"])
+    description = _description(application, gestor, items[0]["insumo"]["id"])
     servidor = _login(application, create_user, "servidor")
 
     blocks = _materiais(application, servidor)
