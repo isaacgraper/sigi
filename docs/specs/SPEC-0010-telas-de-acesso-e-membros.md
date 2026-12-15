@@ -2,7 +2,7 @@
 id: SPEC-0010
 title: Telas de acesso e gestão de membros
 status: Implemented
-version: 1.11
+version: 1.12
 owner: Isaac Kleimmann Graper
 satisfies: [RF01, RF02, RF18, RNF06, RNF14]
 depends_on: [SPEC-0001]
@@ -817,6 +817,10 @@ None. This spec owns no persistence.
 No state library and no data-fetching library: session state is one module, and
 every page makes at most two calls.
 
+Transitive versions with a known advisory are lifted by `overrides` in
+`package.json` (`cross-spawn`, `ws`, `zod`, `minimatch`), `.npmrc` turns install
+scripts off, and CI fails on a high or critical `npm audit` finding.
+
 ### Modules
 
 | File | Purpose |
@@ -910,3 +914,4 @@ One commit per step, split into two PRs after step 5.
 | 1.9 | 2026-11-03 | "Procure o gestor da sua unidade." removed from every screen, by the product owner's request: AC-0010-04 shows the shorter message, AC-0010-07 no longer shows a forgotten-password line, and AC-0010-57 shows no contact when SUPPORT_CONTACT_EMAIL is unset. |
 | 1.10 | 2026-11-04 | A refused password shows under its field, in red, instead of a notice below the form (AC-0010-20, -21). By the product owner's request. |
 | 1.11 | 2026-11-09 | §4.1: the login page asks the API which mechanisms are enabled (SPEC-0001 AC-0001-47) instead of mirroring them in its own configuration. AC-0010-05 restated against the API's answer; AC-0010-62 adds the fallback. OQ-33 resolved (issue #85). |
+| 1.12 | 2026-12-15 | §11: `next` 16.5.2, `vite` 7.3.8, `overrides` for advisories in transitive dependencies, install scripts off, `npm audit` gate in CI. No behaviour changes. |
