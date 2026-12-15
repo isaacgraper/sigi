@@ -40,6 +40,8 @@ is deliberately changed.
 | `roadmap.md` | M1–M5 milestones, spec sequencing and where each stands | Planning sessions, or a milestone moves. |
 | `analise-lacunas-rfc-v1.6.md` | Historical: the gaps between RFC v1.6 and the stakeholder meeting | Never. |
 | `RFC_SIGI_v1_6.pdf` | RFC v1.6 as submitted, page 23 redacted (OQ-17) | Never. |
+| `assets/` | Images the READMEs show: the banner in English and Portuguese | The README's look changes. |
+| `presentations/` | Slides shown outside the team: the Demo Day deck of 15/12/2026, as PDF and PowerPoint | A new presentation is given. |
 
 ## Reading order for a new contributor
 
