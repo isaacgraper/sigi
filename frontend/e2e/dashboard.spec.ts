@@ -3,11 +3,33 @@ import { expect, type Page, test } from "@playwright/test";
 import { GESTOR, member, signIn } from "./helpers";
 
 // SPEC-0012: the dashboard is the stakeholders' RELATÓRIO GERAL CAME report.
-// SIGI holds none of its data yet, so every block reads "Sem dados".
+// "Itens em falta" reads SIGI's own items (AC-0012-13), which other specs may have
+// created; the tests about the empty state answer it with no rows.
 
 const TABS = ["Atendimento por unidade", "Consumo", "Processos licitatórios", "Itens em falta"];
 
 const panel = (page: Page) => page.getByRole("tabpanel");
+
+const ITENS_EM_FALTA = [
+  "sku",
+  "estoque",
+  "consumo_mes",
+  "informacoes",
+  "sugestoes",
+  "grupos",
+  "curva_abc",
+  "disponibilidade",
+  "materiais",
+];
+
+/** Answers "Itens em falta" with no rows, so its empty state does not hang on other specs' data. */
+async function emptyItensEmFalta(page: Page, before: Promise<void> = Promise.resolve()) {
+  await page.route("**/api/v1/painel/itens-em-falta", async (route) => {
+    await before;
+    const blocks = Object.fromEntries(ITENS_EM_FALTA.map((block) => [block, { rows: [] }]));
+    await route.fulfill({ json: { section: "itens-em-falta", blocks } });
+  });
+}
 
 async function open(page: Page, name: string) {
   await page.getByRole("tab", { name }).click();
@@ -88,6 +110,7 @@ test.describe("SPEC-0012 the dashboard", () => {
   });
 
   test("AC-0012-04 a block with no data says so, and its filters are off", async ({ page }) => {
+    await emptyItensEmFalta(page);
     for (const name of TABS) {
       await open(page, name);
       const blocks = panel(page).getByTestId("dashboard-block");
@@ -129,10 +152,7 @@ test.describe("SPEC-0012 the dashboard", () => {
   test("AC-0012-11 a skeleton covers the section until its answer arrives", async ({ page }) => {
     let release: () => void = () => {};
     const held = new Promise<void>((resolve) => (release = resolve));
-    await page.route("**/api/v1/painel/itens-em-falta", async (route) => {
-      await held;
-      await route.continue();
-    });
+    await emptyItensEmFalta(page, held);
     await open(page, "Itens em falta");
     await expect(panel(page).getByRole("status")).toHaveText("Carregando...");
     await expect(panel(page).getByTestId("dashboard-block")).toHaveCount(9);
@@ -194,6 +214,7 @@ test.describe("SPEC-0012 the dashboard", () => {
   });
 
   test("AC-0012-09 itens em falta", async ({ page }) => {
+    await emptyItensEmFalta(page);
     await open(page, "Itens em falta");
     await filters(page, [
       "Impacto",
