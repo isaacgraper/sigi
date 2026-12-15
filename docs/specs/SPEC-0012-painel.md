@@ -2,7 +2,7 @@
 id: SPEC-0012
 title: Painel
 status: Approved
-version: 1.3
+version: 1.4
 owner: Isaac Kleimmann Graper
 satisfies: [RF20]
 depends_on: [SPEC-0011]
@@ -171,6 +171,30 @@ And   a table "Materiais" with the columns Material, Emp. abertos, Dias estoque,
       Classif., Estoque ideal
 ```
 
+**AC-0012-13** — "Itens em falta" shows what SIGI already holds
+```gherkin
+Given ATAs with items, and NEs against them
+When  GET /api/v1/painel/itens-em-falta is called
+Then  the card "SKU" counts the insumos the caller may see that are not discontinued
+And   the table "Materiais" has one row per item of an ATA, not removed, whose insumo the caller may see
+And   each row fills Material (the insumo), Emp. abertos (NEs with that item still before ne_emitida
+      and not cancelled), Status item ("Esgotado" or "Disponível", from the item's saldo),
+      Validade (the ATA's vigência fim, dd/MM/yyyy), Saldo (the item's quantity still available,
+      with its unidade) and Status da ATA
+And   the columns whose source does not exist yet read "—"
+And   the blocks whose source does not exist yet stay empty
+```
+*(v1.4)* The data in §3 for ATAs, items, NEs and saldo exists since SPEC-0002, -0003,
+-0004 and -0006; this is the first block they fill. Estoque stays empty: it is the
+DOMS snapshot, never the saldo (invariant 5).
+
+**AC-0012-14** — The dashboard keeps RN07
+```gherkin
+Given a servidor with grupos
+When  GET /api/v1/painel/itens-em-falta is called
+Then  the card "SKU" and the table "Materiais" count only insumos of those grupos and their descendants
+```
+
 ### 4.3 Who is signed in
 
 AC-0010-28 still holds, from the page header: its description shows the
@@ -268,3 +292,4 @@ yet, which the table in §3 names.
 | 1.1 | 2026-10-09 | The dashboard asks the backend for its data, by the product owner's request: GET /api/v1/painel/{section} (§7, AC-0012-12), a skeleton while it waits (AC-0012-11), and "Sem dados" only when the answer is empty (AC-0012-04). AC-0012-05 becomes testable. |
 | 1.2 | 2026-10-13 | §7 and §10 name the files the block ids moved to under `docs/process/coding-standards.md`. No criterion or behaviour changed. |
 | 1.3 | 2026-10-19 | AC-0012-11 follows SPEC-0011 v1.4: no route `loading.tsx`, the skeleton after 300 ms. |
+| 1.4 | 2026-12-15 | "Itens em falta" reads SIGI's own ATAs, items, NEs and saldo, by the product owner's request (AC-0012-13, -14). §2's "Filling any block" was out of scope only while no source existed. |
