@@ -100,3 +100,16 @@ def of_ata_created_until(
         .where(ItemAta.ata_id == ata_id, ItemAta.criado_em <= until)
         .order_by(ItemAta.item_number, ItemAta.id)
     ).all()
+
+
+def active_with_ata(session: Session) -> Sequence[tuple[ItemAta, Ata]]:
+    """Every item not removed, with its ATA."""
+    return (
+        session.execute(
+            select(ItemAta, Ata)
+            .join(Ata, Ata.id == ItemAta.ata_id)
+            .where(ItemAta.removed_at.is_(None))
+        )
+        .tuples()
+        .all()
+    )

@@ -24,8 +24,9 @@ the evidence in the changelog. Do not file it as an open question.
 
 ## Current state of the repository
 
-*(Rewritten 2026-11-09, after SPEC-0004, -0005, -0006, -0015 and -0016 were closed. This
-section ages faster than any other: check a sentence here before acting on it.)*
+*(Rewritten 2026-11-09, after SPEC-0004, -0005, -0006, -0015 and -0016 were closed; brought
+up to date 2026-12-03, at release 1.1.1. This section ages faster than any other: check a
+sentence here before acting on it.)*
 
 **SPEC-0001 is implemented.** `backend/` serves local login with refresh
 rotation and logout, per-address lockout, institutional OIDC, member invitations
@@ -89,7 +90,7 @@ adds `nota_fiscal` and `item_nota_fiscal`, and `0008_notificacoes` adds
 is asserted by a test, so a model that drifts from the schema fails the suite
 instead of producing a migration that drops tables.
 
-**Specs:** `SPEC-0001` (v1.13), `SPEC-0002` (v1.3), `SPEC-0010` (v1.11),
+**Specs:** `SPEC-0001` (v1.13), `SPEC-0002` (v1.4), `SPEC-0010` (v1.11),
 `SPEC-0011` (v1.4), `SPEC-0013` (v1.9), `SPEC-0003` (v1.6), `SPEC-0014` (v1.4),
 `SPEC-0004` (v1.4), `SPEC-0005` (v1.1), `SPEC-0006` (v1.2), `SPEC-0015` (v1.3)
 and `SPEC-0016` (v1.1) are `Implemented`. `SPEC-0012` (v1.3) is `Approved` and
@@ -109,6 +110,13 @@ template, daily, weekly or none as each member sets on `/configuracoes`, sent by
 `python -m app.cli notificar` and written to `mail_folder` until an SMTP host is set
 (OQ-13). `SPEC-0019` (v1.0) is `Approved` and built, waiting for the first release deploy: every push to `main` deploys the VPS
 (`.github/workflows/deploy.yml`, `docs/process/deploy-vps.md`). **A spec at `Draft` may not be implemented**.
+
+**Release 1.1.1 is on `main`** (`CHANGELOG.md`). Outside the automatic deploy, the VPS runs a
+monitoring stack (`docker-compose.monitoring.yml`: Prometheus and Grafana on `127.0.0.1`,
+node-exporter, the "SIGI infra" dashboard), and a local SonarQube reads both code bases
+(`docker-compose.sonarqube.yml`, `docs/process/sonarqube.md`). `docs/RFC_SIGI_v1_6.pdf` is the RFC
+with the prototype token redacted; `docs/process/test-walkthrough.md` and its video walk a new
+tester through the system as gestor.
 
 **What is left:**
 
@@ -374,5 +382,6 @@ Full version: `CONTRIBUTING.md`.
 - Do not make SIGI the system of record for physical stock. Importing a dated
   snapshot is allowed; computing, adjusting or recounting stock is not.
 - Do not commit real CPF, SIAPE numbers, e-mails or tokens. The RFC appendix
-  contains a live prototype JWT: it must not be copied into this repository.
+  contains a live prototype JWT: it must not be copied into this repository. The copy in
+  `docs/RFC_SIGI_v1_6.pdf` has page 23 redacted; a new copy of the RFC gets the same treatment.
 - Do not run destructive commands (`drop`, `truncate`, `rm -rf`) without asking.
